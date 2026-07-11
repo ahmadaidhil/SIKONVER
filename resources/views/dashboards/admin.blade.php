@@ -85,6 +85,7 @@
                                 <th>Nama Mata Kuliah</th>
                                 <th>SKS</th>
                                 <th>Program Studi</th>
+                                <th>RPS</th>
                                 <th>Aksi</th>
                             </tr>
                         </thead>
@@ -96,11 +97,21 @@
                                     <td>{{ $mk->sks }}</td>
                                     <td>{{ $mk->program_studi }}</td>
                                     <td>
+                                        @if($mk->file_rps)
+                                            <a href="{{ Storage::url($mk->file_rps) }}" target="_blank" class="badge bg-success text-decoration-none">
+                                                <i class="bi bi-file-earmark-pdf"></i> Lihat PDF
+                                            </a>
+                                        @else
+                                            <span class="badge bg-secondary">Tidak ada</span>
+                                        @endif
+                                    </td>
+                                    <td>
                                         <div class="d-flex gap-2">
-                                            <button class="btn btn-sm" style="background: rgba(74, 14, 14, 0.06); color: var(--sk-primary); border: none; width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center;" title="Edit">
+                                            <button class="btn btn-sm" style="background: rgba(74, 14, 14, 0.06); color: var(--sk-primary); border: none; width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center;" title="Edit" data-bs-toggle="modal" data-bs-target="#editMataKuliahModal{{ $mk->id }}">
                                                 <i class="bi bi-pencil"></i>
                                             </button>
-                                            <button class="btn btn-sm" style="background: rgba(231, 76, 60, 0.06); color: var(--sk-danger); border: none; width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center;" title="Hapus">
+                                            
+                                            <button class="btn btn-sm" style="background: rgba(231, 76, 60, 0.06); color: var(--sk-danger); border: none; width: 32px; height: 32px; border-radius: 8px; display: flex; align-items: center; justify-content: center;" title="Hapus" data-bs-toggle="modal" data-bs-target="#deleteMataKuliahModal{{ $mk->id }}">
                                                 <i class="bi bi-trash3"></i>
                                             </button>
                                         </div>
@@ -157,45 +168,139 @@
 
     {{-- Add Mata Kuliah Modal --}}
     <div class="modal fade" id="addMataKuliahModal" tabindex="-1">
-        <div class="modal-dialog">
+        <div class="modal-dialog modal-lg">
             <div class="modal-content" style="border: none; border-radius: 14px;">
-                <div class="modal-header" style="border-bottom: 1px solid var(--sk-border); padding: 20px 24px;">
-                    <h5 class="modal-title" style="font-weight: 700; font-size: 1rem;">Tambah Mata Kuliah Baru</h5>
-                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-                </div>
-                <div class="modal-body" style="padding: 24px;">
-                    <form>
-                        <div class="mb-3">
-                            <label class="sk-form-label">Kode MK</label>
-                            <input type="text" class="form-control sk-form-control" placeholder="Contoh: CS101">
-                        </div>
-                        <div class="mb-3">
-                            <label class="sk-form-label">Nama Mata Kuliah</label>
-                            <input type="text" class="form-control sk-form-control" placeholder="Contoh: Pengantar Ilmu Komputer">
+                <form action="{{ route('admin.mata_kuliah.store') }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    <div class="modal-header" style="border-bottom: 1px solid var(--sk-border); padding: 20px 24px;">
+                        <h5 class="modal-title" style="font-weight: 700; font-size: 1rem;">Tambah Mata Kuliah Baru</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body" style="padding: 24px;">
+                        <div class="row g-3">
+                            <div class="col-md-6 mb-3">
+                                <label class="sk-form-label">Kode MK</label>
+                                <input type="text" name="kode_mk" class="form-control sk-form-control" placeholder="Contoh: CS101" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="sk-form-label">Nama Mata Kuliah</label>
+                                <input type="text" name="nama_mk" class="form-control sk-form-control" placeholder="Contoh: Pengantar Ilmu Komputer" required>
+                            </div>
                         </div>
                         <div class="row g-3 mb-3">
                             <div class="col-6">
                                 <label class="sk-form-label">SKS</label>
-                                <input type="number" class="form-control sk-form-control" min="1" max="8" placeholder="3">
+                                <input type="number" name="sks" class="form-control sk-form-control" min="1" max="10" placeholder="3" required>
                             </div>
                             <div class="col-6">
                                 <label class="sk-form-label">Program Studi</label>
-                                <input type="text" class="form-control sk-form-control" placeholder="Teknik Informatika">
+                                <input type="text" name="program_studi" class="form-control sk-form-control" placeholder="Teknik Informatika" required>
                             </div>
                         </div>
                         <div class="mb-3">
                             <label class="sk-form-label">Deskripsi CPL</label>
-                            <textarea class="form-control sk-form-control" rows="4" placeholder="Tuliskan Capaian Pembelajaran Lulusan..."></textarea>
+                            <textarea name="deskripsi_cpl" class="form-control sk-form-control" rows="4" placeholder="Tuliskan Capaian Pembelajaran Lulusan..." required></textarea>
                         </div>
-                    </form>
-                </div>
-                <div class="modal-footer" style="border-top: 1px solid var(--sk-border); padding: 16px 24px;">
-                    <button type="button" class="btn btn-sk-outline btn-sm" data-bs-dismiss="modal">Batal</button>
-                    <button type="button" class="btn btn-sk-primary btn-sm">
-                        <i class="bi bi-check-lg me-1"></i> Simpan
-                    </button>
-                </div>
+                        <div class="mb-3">
+                            <label class="sk-form-label">Upload RPS (Opsional, PDF, max 5MB)</label>
+                            <input type="file" name="file_rps" class="form-control sk-form-control" accept=".pdf">
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="border-top: 1px solid var(--sk-border); padding: 16px 24px;">
+                        <button type="button" class="btn btn-sk-outline btn-sm" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-sk-primary btn-sm">
+                            <i class="bi bi-check-lg me-1"></i> Simpan
+                        </button>
+                    </div>
+                </form>
             </div>
         </div>
     </div>
+
+    {{-- Edit Mata Kuliah Modals --}}
+    @foreach($mataKuliahList as $mk)
+    <div class="modal fade" id="editMataKuliahModal{{ $mk->id }}" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content" style="border: none; border-radius: 14px;">
+                <form action="{{ route('admin.mata_kuliah.update', $mk->id) }}" method="POST" enctype="multipart/form-data">
+                    @csrf
+                    @method('PUT')
+                    <div class="modal-header" style="border-bottom: 1px solid var(--sk-border); padding: 20px 24px;">
+                        <h5 class="modal-title" style="font-weight: 700; font-size: 1rem;">Edit Mata Kuliah: {{ $mk->kode_mk }}</h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body" style="padding: 24px;">
+                        <div class="row g-3">
+                            <div class="col-md-6 mb-3">
+                                <label class="sk-form-label">Kode MK</label>
+                                <input type="text" name="kode_mk" class="form-control sk-form-control" value="{{ $mk->kode_mk }}" required>
+                            </div>
+                            <div class="col-md-6 mb-3">
+                                <label class="sk-form-label">Nama Mata Kuliah</label>
+                                <input type="text" name="nama_mk" class="form-control sk-form-control" value="{{ $mk->nama_mk }}" required>
+                            </div>
+                        </div>
+                        <div class="row g-3 mb-3">
+                            <div class="col-6">
+                                <label class="sk-form-label">SKS</label>
+                                <input type="number" name="sks" class="form-control sk-form-control" min="1" max="10" value="{{ $mk->sks }}" required>
+                            </div>
+                            <div class="col-6">
+                                <label class="sk-form-label">Program Studi</label>
+                                <input type="text" name="program_studi" class="form-control sk-form-control" value="{{ $mk->program_studi }}" required>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="sk-form-label">Deskripsi CPL</label>
+                            <textarea name="deskripsi_cpl" class="form-control sk-form-control" rows="4" required>{{ $mk->deskripsi_cpl }}</textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="sk-form-label">Upload RPS Baru (Opsional, PDF, max 5MB)</label>
+                            <input type="file" name="file_rps" class="form-control sk-form-control" accept=".pdf">
+                            @if($mk->file_rps)
+                                <small class="text-muted d-block mt-1">Saat ini: <a href="{{ Storage::url($mk->file_rps) }}" target="_blank">Lihat RPS</a>. Upload file baru akan menimpa file lama.</small>
+                            @endif
+                        </div>
+                    </div>
+                    <div class="modal-footer" style="border-top: 1px solid var(--sk-border); padding: 16px 24px;">
+                        <button type="button" class="btn btn-sk-outline btn-sm" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-sk-primary btn-sm">
+                            <i class="bi bi-check-lg me-1"></i> Update Data
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    @endforeach
+
+    {{-- Delete Mata Kuliah Modals --}}
+    @foreach($mataKuliahList as $mk)
+    <div class="modal fade" id="deleteMataKuliahModal{{ $mk->id }}" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content" style="border: none; border-radius: 14px;">
+                <form action="{{ route('admin.mata_kuliah.destroy', $mk->id) }}" method="POST">
+                    @csrf
+                    @method('DELETE')
+                    <div class="modal-header" style="border-bottom: 1px solid var(--sk-border); padding: 20px 24px;">
+                        <h5 class="modal-title text-danger" style="font-weight: 700; font-size: 1rem;">
+                            <i class="bi bi-exclamation-triangle-fill me-2"></i>Konfirmasi Hapus
+                        </h5>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                    </div>
+                    <div class="modal-body" style="padding: 24px;">
+                        <p class="mb-0">Apakah Anda yakin ingin menghapus mata kuliah <strong>{{ $mk->kode_mk }} - {{ $mk->nama_mk }}</strong>?</p>
+                        <p class="text-muted small mt-2 mb-0">Tindakan ini tidak dapat dibatalkan dan akan menghapus file RPS jika ada.</p>
+                    </div>
+                    <div class="modal-footer" style="border-top: 1px solid var(--sk-border); padding: 16px 24px;">
+                        <button type="button" class="btn btn-sk-outline btn-sm" data-bs-dismiss="modal">Batal</button>
+                        <button type="submit" class="btn btn-sm" style="background: var(--sk-danger); color: white; border: none; padding: 10px 24px; border-radius: 10px; font-weight: 600;">
+                            <i class="bi bi-trash3 me-1"></i> Ya, Hapus Data
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+    @endforeach
 @endsection

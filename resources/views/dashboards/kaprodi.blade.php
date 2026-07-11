@@ -10,6 +10,12 @@
         <p>Anda memiliki beberapa pengajuan konversi SKS yang memerlukan perhatian hari ini.</p>
     </div>
 
+    @if(session('success'))
+        <div class="alert alert-success mb-4" style="font-size: 0.85rem; border-radius: 10px;">
+            <i class="bi bi-check-circle me-1"></i> {{ session('success') }}
+        </div>
+    @endif
+
     {{-- Stat Cards --}}
     <div class="row g-3 mb-4">
         <div class="col-xl-3 col-sm-6 animate-in">
@@ -103,9 +109,9 @@
                                         <span style="font-size: 0.85rem;">{{ $kegiatan->created_at->format('d M Y') }}</span>
                                     </td>
                                     <td>
-                                        <button class="btn btn-sk-primary btn-sm" style="padding: 6px 16px; font-size: 0.78rem;" data-bs-toggle="offcanvas" data-bs-target="#reviewPanel{{ $kegiatan->id }}">
+                                        <a href="{{ route('kaprodi.review.show', $kegiatan) }}" class="btn btn-sk-primary btn-sm" style="padding: 6px 16px; font-size: 0.78rem;">
                                             Review
-                                        </button>
+                                        </a>
                                     </td>
                                 </tr>
                             @empty

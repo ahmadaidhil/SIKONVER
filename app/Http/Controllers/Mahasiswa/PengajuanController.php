@@ -22,6 +22,20 @@ class PengajuanController extends Controller
         $this->aiService = $aiService;
     }
 
+    public function index()
+    {
+        $user = Auth::user();
+        
+        $pengajuanList = PengajuanKonversi::whereHas('kegiatanMbkm', function ($query) use ($user) {
+                $query->where('user_id', $user->id);
+            })
+            ->with(['mataKuliah', 'kegiatanMbkm', 'approvedByUser'])
+            ->orderByDesc('ai_similarity_score')
+            ->get();
+
+        return view('dashboards.mahasiswa-rekomendasi', compact('pengajuanList'));
+    }
+
     public function store(Request $request)
     {
         $request->validate([

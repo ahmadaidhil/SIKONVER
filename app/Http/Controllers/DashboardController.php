@@ -33,29 +33,39 @@ class DashboardController extends Controller
     {
         $user = Auth::user();
 
-        // Total approved SKS
-        $totalSks = PengajuanKonversi::whereHas('kegiatanMbkm', function ($query) use ($user) {
-            $query->where('user_id', $user->id);
-        })
-            ->where('status_approval', 'approved')
-            ->join('mata_kuliah', 'pengajuan_konversi.mata_kuliah_id', '=', 'mata_kuliah.id')
-            ->sum('mata_kuliah.sks');
+        // Get all kegiatan for this user
+        $kegiatanIds = KegiatanMbkm::where('user_id', $user->id)->pluck('id');
 
-        // Latest kegiatan status
+        // Total approved SKS — use subquery to avoid duplicate sum from join
+        $approvedPengajuan = PengajuanKonversi::whereIn('kegiatan_mbkm_id', $kegiatanIds)
+            ->where('status_approval', 'approved')
+            ->with('mataKuliah')
+            ->get();
+
+        $totalSks = $approvedPengajuan->sum(fn($p) => $p->mataKuliah->sks ?? 0);
+
+        // Latest kegiatan
         $latestKegiatan = KegiatanMbkm::where('user_id', $user->id)
             ->latest()
             ->first();
 
-        // AI recommendations (latest pending pengajuan)
-        $recommendations = PengajuanKonversi::whereHas('kegiatanMbkm', function ($query) use ($user) {
-            $query->where('user_id', $user->id);
-        })
-            ->with('mataKuliah')
+        // Compute real status from pengajuan records
+        $allPengajuan = PengajuanKonversi::whereIn('kegiatan_mbkm_id', $kegiatanIds)->get();
+        $statusInfo = [
+            'total'    => $allPengajuan->count(),
+            'pending'  => $allPengajuan->where('status_approval', 'pending')->count(),
+            'approved' => $allPengajuan->where('status_approval', 'approved')->count(),
+            'rejected' => $allPengajuan->where('status_approval', 'rejected')->count(),
+        ];
+
+        // AI recommendations (all pengajuan for this user)
+        $recommendations = PengajuanKonversi::whereIn('kegiatan_mbkm_id', $kegiatanIds)
+            ->with(['mataKuliah', 'kegiatanMbkm'])
             ->orderByDesc('ai_similarity_score')
             ->take(5)
             ->get();
 
-        return view('dashboards.mahasiswa', compact('user', 'totalSks', 'latestKegiatan', 'recommendations'));
+        return view('dashboards.mahasiswa', compact('user', 'totalSks', 'latestKegiatan', 'recommendations', 'statusInfo'));
     }
 
     /**

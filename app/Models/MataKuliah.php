@@ -18,6 +18,7 @@ class MataKuliah extends Model
         'sks',
         'program_studi',
         'deskripsi_cpl',
+        'file_rps',
     ];
 
     // ── Relationships ─────────────────────────────────────

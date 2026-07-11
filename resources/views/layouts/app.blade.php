@@ -733,6 +733,20 @@
 
     {{-- Main Content --}}
     <main class="sk-main">
+        @if(session('success'))
+            <div class="alert alert-success alert-dismissible fade show animate-in" role="alert" style="border-radius: 12px; border: none; background: rgba(39, 174, 96, 0.1); color: #1e8449;">
+                <i class="bi bi-check-circle-fill me-2"></i> {{ session('success') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
+        @if(session('error'))
+            <div class="alert alert-danger alert-dismissible fade show animate-in" role="alert" style="border-radius: 12px; border: none; background: rgba(231, 76, 60, 0.1); color: #c0392b;">
+                <i class="bi bi-exclamation-circle-fill me-2"></i> {{ session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        @endif
+
         @yield('content')
     </main>
 

@@ -28,20 +28,26 @@
                 </div>
                 <div class="col-sm-6 animate-in">
                     <div class="sk-stat-card">
-                        <div class="sk-stat-icon warning">
-                            <i class="bi bi-hourglass-split"></i>
+                        <div class="sk-stat-icon {{ $statusInfo['total'] === 0 ? 'primary' : ($statusInfo['approved'] === $statusInfo['total'] && $statusInfo['total'] > 0 ? 'success' : ($statusInfo['rejected'] > 0 && $statusInfo['pending'] === 0 ? 'danger' : 'warning')) }}">
+                            <i class="bi {{ $statusInfo['total'] === 0 ? 'bi-inbox' : ($statusInfo['approved'] === $statusInfo['total'] && $statusInfo['total'] > 0 ? 'bi-check-circle-fill' : ($statusInfo['rejected'] > 0 && $statusInfo['pending'] === 0 ? 'bi-x-circle' : 'bi-hourglass-split')) }}"></i>
                         </div>
                         <div>
                             <div class="sk-stat-label">Status Pengajuan</div>
-                            <div class="sk-stat-value" style="font-size: 1.1rem;">
-                                @if($latestKegiatan)
-                                    @if($latestKegiatan->status === 'draft')
-                                        <span class="sk-badge sk-badge-draft">Draft</span>
-                                    @else
-                                        Menunggu Review Kaprodi
-                                    @endif
+                            <div class="sk-stat-value" style="font-size: 1rem;">
+                                @if(!$latestKegiatan)
+                                    <span style="color: var(--sk-text-muted);">Belum Ada Pengajuan</span>
+                                @elseif($latestKegiatan->status === 'draft')
+                                    <span class="sk-badge sk-badge-draft">Draft</span>
+                                @elseif($statusInfo['total'] === 0)
+                                    <span style="color: var(--sk-text-muted);">Sedang Diproses AI</span>
+                                @elseif($statusInfo['approved'] === $statusInfo['total'])
+                                    <span style="color: #27ae60; font-weight: 700;">Semua Disetujui ✓</span>
+                                @elseif($statusInfo['rejected'] > 0 && $statusInfo['pending'] === 0)
+                                    <span style="color: #e74c3c; font-weight: 700;">Ditolak ({{ $statusInfo['rejected'] }})</span>
+                                @elseif($statusInfo['approved'] > 0 && $statusInfo['pending'] > 0)
+                                    <span style="color: #f39c12; font-weight: 700;">Sebagian Disetujui ({{ $statusInfo['approved'] }}/{{ $statusInfo['total'] }})</span>
                                 @else
-                                    Belum Ada Pengajuan
+                                    <span style="color: #8b6914; font-weight: 700;">Menunggu Review ({{ $statusInfo['pending'] }})</span>
                                 @endif
                             </div>
                         </div>
@@ -176,8 +182,8 @@
                 @endforelse
 
                 @if($recommendations->count() > 0)
-                    <div class="text-center mt-3">
-                        <a href="#" class="btn btn-sk-outline btn-sm" style="font-size: 0.8rem; padding: 8px 20px;">
+                    <div class="mt-4 text-center">
+                        <a href="{{ route('mahasiswa.rekomendasi') }}" class="btn btn-sk-outline w-100" style="font-weight: 600;">
                             Tinjau Semua Rekomendasi
                         </a>
                     </div>

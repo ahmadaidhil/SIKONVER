@@ -82,10 +82,12 @@ class DashboardController extends Controller
             ->count();
         $totalMahasiswa = User::where('role', 'mahasiswa')->count();
 
-        // Pending submissions with student info
-        $pendingSubmissions = KegiatanMbkm::where('status', 'submitted')
+        // Pending submissions: only kegiatan that HAVE at least one pending pengajuan
+        $pendingSubmissions = KegiatanMbkm::whereHas('pengajuanKonversi', function ($q) {
+                $q->where('status_approval', 'pending');
+            })
             ->with(['user', 'pengajuanKonversi' => function ($query) {
-                $query->where('status_approval', 'pending');
+                $query->where('status_approval', 'pending')->with('mataKuliah');
             }])
             ->latest()
             ->take(10)
@@ -95,6 +97,20 @@ class DashboardController extends Controller
             'user', 'pendingCount', 'approvedCount', 'rejectedCount',
             'totalMahasiswa', 'pendingSubmissions'
         ));
+    }
+
+    /**
+     * Kaprodi — All Submissions page.
+     */
+    public function kaprodiAll()
+    {
+        $user = Auth::user();
+
+        $allKegiatan = KegiatanMbkm::with(['user', 'pengajuanKonversi.mataKuliah'])
+            ->latest()
+            ->get();
+
+        return view('dashboards.kaprodi-all', compact('user', 'allKegiatan'));
     }
 
     /**

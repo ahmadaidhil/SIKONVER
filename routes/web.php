@@ -10,9 +10,9 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [LoginController::class, 'login']);
 });
 
-// ── Root redirect ─────────────────────────────────────────
+// ── Root Route ──────────────────────────────────────────────
 Route::get('/', function () {
-    return auth()->check() ? redirect('/dashboard') : redirect('/login');
+    return view('landing');
 });
 
 // ── Authenticated Routes ──────────────────────────────────
@@ -30,6 +30,7 @@ Route::middleware('auth')->group(function () {
     // ── Kaprodi Routes ────────────────────────────────────
     Route::middleware('role:kaprodi')->prefix('kaprodi')->name('kaprodi.')->group(function () {
         Route::get('/dashboard', [DashboardController::class, 'kaprodi'])->name('dashboard');
+        Route::get('/semua-pengajuan', [DashboardController::class, 'kaprodiAll'])->name('all');
         Route::get('/review/{kegiatan}', [\App\Http\Controllers\Kaprodi\ReviewController::class, 'show'])->name('review.show');
         Route::post('/review/{pengajuan}/approve', [\App\Http\Controllers\Kaprodi\ReviewController::class, 'approve'])->name('review.approve');
         Route::post('/review/{pengajuan}/reject', [\App\Http\Controllers\Kaprodi\ReviewController::class, 'reject'])->name('review.reject');

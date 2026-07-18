@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('mata_kuliah', function (Blueprint $table) {
-            $table->string('file_rps')->nullable()->after('deskripsi_cpl')->comment('Path file PDF RPS');
+            $table->string('file_rps')->nullable()->after('deskripsi_cpmk')->comment('Path file PDF RPS');
         });
     }
 

@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('nama_mk');
             $table->integer('sks');
             $table->string('program_studi');
-            $table->text('deskripsi_cpl')->comment('Capaian Pembelajaran Lulusan');
+            $table->text('deskripsi_cpmk')->comment('Capaian Pembelajaran Mata Kuliah');
             $table->timestamps();
         });
     }

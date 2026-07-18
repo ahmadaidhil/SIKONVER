@@ -19,7 +19,7 @@ class MataKuliahController extends Controller
             'nama_mk' => 'required|string|max:255',
             'sks' => 'required|integer|min:1|max:10',
             'program_studi' => 'required|string|max:255',
-            'deskripsi_cpl' => 'required|string',
+            'deskripsi_cpmk' => 'required|string',
             'file_rps' => 'nullable|mimes:pdf|max:5120', // Max 5MB PDF
         ]);
 
@@ -44,7 +44,7 @@ class MataKuliahController extends Controller
             'nama_mk' => 'required|string|max:255',
             'sks' => 'required|integer|min:1|max:10',
             'program_studi' => 'required|string|max:255',
-            'deskripsi_cpl' => 'required|string',
+            'deskripsi_cpmk' => 'required|string',
             'file_rps' => 'nullable|mimes:pdf|max:5120',
         ]);
 

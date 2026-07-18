@@ -308,7 +308,7 @@
                 <div class="col-lg-6">
                     <h1 class="hero-title">Konversi SKS Cerdas Berbasis AI</h1>
                     <p class="hero-subtitle">
-                        Platform inovatif yang menggunakan Natural Language Processing untuk mencocokkan kompetensi kegiatan MBKM Anda dengan Capaian Pembelajaran Lulusan (CPL) secara otomatis dan akurat.
+                        Platform inovatif yang menggunakan Natural Language Processing untuk mencocokkan kompetensi kegiatan MBKM Anda dengan Capaian Pembelajaran Mata Kuliah (CPMK) secara otomatis dan akurat.
                     </p>
                     <div class="hero-cta">
                         @auth
@@ -332,7 +332,7 @@
                                 </div>
                                 <div>
                                     <div style="font-weight: 700; font-size: 1.1rem;">Analisis AI Selesai</div>
-                                    <div style="font-size: 0.85rem; opacity: 0.8;">Pemetaan silabus vs CPL</div>
+                                    <div style="font-size: 0.85rem; opacity: 0.8;">Pemetaan silabus vs CPMK</div>
                                 </div>
                             </div>
                             
@@ -375,7 +375,7 @@
                             <i class="bi bi-cpu"></i>
                         </div>
                         <h3 class="feature-title">NLP Matching</h3>
-                        <p class="feature-desc">Menganalisis kemiripan semantik antara logbook magang mahasiswa dengan deskripsi CPL mata kuliah menggunakan teknologi AI terkini.</p>
+                        <p class="feature-desc">Menganalisis kemiripan semantik antara logbook magang mahasiswa dengan deskripsi CPMK mata kuliah menggunakan teknologi AI terkini.</p>
                     </div>
                 </div>
                 

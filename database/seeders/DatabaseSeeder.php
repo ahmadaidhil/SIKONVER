@@ -70,31 +70,31 @@ class DatabaseSeeder extends Seeder
             'nama_mk' => 'Pengantar Ilmu Komputer',
             'sks' => 3,
             'program_studi' => 'Teknik Informatika',
-            'deskripsi_cpl' => 'Mahasiswa mampu memahami konsep dasar ilmu komputer, termasuk algoritma, struktur data dasar, dan logika pemrograman. Mampu mengidentifikasi dan menyelesaikan masalah komputasi sederhana.',
+            'deskripsi_cpmk' => 'Mahasiswa mampu memahami konsep dasar ilmu komputer, termasuk algoritma, struktur data dasar, dan logika pemrograman. Mampu mengidentifikasi dan menyelesaikan masalah komputasi sederhana.',
         ]);
 
         $mk2 = MataKuliah::create([
             'kode_mk' => 'MK205',
             'nama_mk' => 'Struktur Data',
             'sks' => 4,
-            'program_studi' => 'Sistem Informasi',
-            'deskripsi_cpl' => 'Mahasiswa mampu mengimplementasikan berbagai struktur data (array, linked list, stack, queue, tree, graph) dan menganalisis kompleksitas algoritmanya.',
+            'program_studi' => 'Teknik Informatika',
+            'deskripsi_cpmk' => 'Mahasiswa mampu mengimplementasikan berbagai struktur data (array, linked list, stack, queue, tree, graph) dan menganalisis kompleksitas algoritmanya.',
         ]);
 
         $mk3 = MataKuliah::create([
-            'kode_mk' => 'KU102',
+            'kode_mk' => 'KU101',
             'nama_mk' => 'Bahasa Indonesia',
             'sks' => 2,
-            'program_studi' => 'Umum',
-            'deskripsi_cpl' => 'Mahasiswa mampu menulis karya ilmiah menggunakan Bahasa Indonesia yang baik dan benar, serta mampu menyusun presentasi akademik secara efektif.',
+            'program_studi' => 'Mata Kuliah Umum',
+            'deskripsi_cpmk' => 'Mahasiswa mampu menulis karya ilmiah menggunakan Bahasa Indonesia yang baik dan benar, serta mampu menyusun presentasi akademik secara efektif.',
         ]);
 
         $mk4 = MataKuliah::create([
             'kode_mk' => 'IF301',
             'nama_mk' => 'Pemrograman Web Lanjut',
             'sks' => 3,
-            'program_studi' => 'Teknik Informatika',
-            'deskripsi_cpl' => 'Mahasiswa mampu membangun aplikasi web menggunakan framework Javascript modern, menerapkan desain antarmuka adaptif, dan mengonsumsi Web Service/API. Memahami konsep REST API dan arsitektur client-server.',
+            'program_studi' => 'Sistem Informasi',
+            'deskripsi_cpmk' => 'Mahasiswa mampu membangun aplikasi web menggunakan framework Javascript modern, menerapkan desain antarmuka adaptif, dan mengonsumsi Web Service/API. Memahami konsep REST API dan arsitektur client-server.',
         ]);
 
         $mk5 = MataKuliah::create([
@@ -102,15 +102,15 @@ class DatabaseSeeder extends Seeder
             'nama_mk' => 'Desain Antarmuka Pengguna',
             'sks' => 3,
             'program_studi' => 'Teknik Informatika',
-            'deskripsi_cpl' => 'Mahasiswa mampu merancang dan mengevaluasi antarmuka pengguna menggunakan prinsip-prinsip UX design, melakukan riset pengguna, wireframing, dan prototyping.',
+            'deskripsi_cpmk' => 'Mahasiswa mampu merancang dan mengevaluasi antarmuka pengguna menggunakan prinsip-prinsip UX design, melakukan riset pengguna, wireframing, dan prototyping.',
         ]);
 
         $mk6 = MataKuliah::create([
-            'kode_mk' => 'IF303',
-            'nama_mk' => 'Interaksi Manusia & Komputer',
+            'kode_mk' => 'SI204',
+            'nama_mk' => 'Interaksi Manusia dan Komputer',
             'sks' => 3,
-            'program_studi' => 'Teknik Informatika',
-            'deskripsi_cpl' => 'Mahasiswa mampu menerapkan prinsip-prinsip interaksi manusia dan komputer, melakukan usability testing, dan mengevaluasi pengalaman pengguna secara sistematis.',
+            'program_studi' => 'Sistem Informasi',
+            'deskripsi_cpmk' => 'Mahasiswa mampu menerapkan prinsip-prinsip interaksi manusia dan komputer, melakukan usability testing, dan mengevaluasi pengalaman pengguna secara sistematis.',
         ]);
 
         // ── Create Sample Kegiatan MBKM ───────────────────────

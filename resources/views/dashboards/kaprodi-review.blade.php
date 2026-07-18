@@ -106,7 +106,7 @@
         <div class="col-lg-8">
             <div class="sk-card animate-in">
                 <div class="sk-card-header">
-                    <h5 class="sk-card-title">Perbandingan Silabus vs CPL Mata Kuliah</h5>
+                    <h5 class="sk-card-title">Perbandingan Silabus vs CPMK Mata Kuliah</h5>
                     <span style="font-size: 0.82rem; color: var(--sk-text-muted);">{{ $pengajuanList->count() }} hasil ditemukan</span>
                 </div>
 
@@ -158,10 +158,10 @@
                             <div class="col-md-6">
                                 <div style="background: var(--sk-bg); border-radius: 10px; padding: 14px;">
                                     <div style="font-size: 0.72rem; font-weight: 600; color: var(--sk-text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">
-                                        <i class="bi bi-book me-1"></i> CPL Mata Kuliah
+                                        <i class="bi bi-book me-1"></i> CPMK Mata Kuliah
                                     </div>
                                     <p style="font-size: 0.82rem; color: var(--sk-text); line-height: 1.6; margin: 0;">
-                                        {{ $pengajuan->mataKuliah->deskripsi_cpl }}
+                                        {{ $pengajuan->mataKuliah->deskripsi_cpmk }}
                                     </p>
                                 </div>
                             </div>

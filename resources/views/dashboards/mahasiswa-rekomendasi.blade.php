@@ -13,7 +13,7 @@
     <div class="sk-card animate-in">
         <div class="sk-card-header">
             <h5 class="sk-card-title">Daftar Mata Kuliah Hasil Pemetaan AI</h5>
-            <span style="font-size: 0.82rem; color: var(--sk-text-muted);">Menampilkan seluruh mata kuliah yang memiliki skor kemiripan CPL</span>
+            <span style="font-size: 0.82rem; color: var(--sk-text-muted);">Menampilkan seluruh mata kuliah yang memiliki skor kemiripan CPMK</span>
         </div>
 
         <div class="table-responsive">

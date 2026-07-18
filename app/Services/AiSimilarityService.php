@@ -16,7 +16,7 @@ class AiSimilarityService
     }
 
     /**
-     * Compare student's MBKM competencies with all course CPLs and return an array of scores.
+     * Compare student's MBKM competencies with all course CPMKs and return an array of scores.
      *
      * @param string $kompetensiMahasiswa Extracted text from PDF logbook/syllabus
      * @param \Illuminate\Database\Eloquent\Collection $mataKuliahList List of courses
@@ -27,7 +27,7 @@ class AiSimilarityService
         $recommendations = [];
 
         foreach ($mataKuliahList as $mk) {
-            $scoreData = $this->calculateSimilarity($kompetensiMahasiswa, $mk->deskripsi_cpl);
+            $scoreData = $this->calculateSimilarity($kompetensiMahasiswa, $mk->deskripsi_cpmk);
             
             $recommendations[] = [
                 'mata_kuliah_id' => $mk->id,
@@ -59,9 +59,9 @@ class AiSimilarityService
         }
 
         $prompt = "Kamu adalah sistem pakar akademik pencocokan kompetensi. "
-                . "Bandingkan Kompetensi Kegiatan MBKM Mahasiswa (Teks A) dengan Capaian Pembelajaran Lulusan (CPL) Mata Kuliah (Teks B).\n\n"
-                . "Teks A (Kompetensi Magang/MBKM):\n\"\"\"\n{$textA}\n\"\"\"\n\n"
-                . "Teks B (CPL Mata Kuliah):\n\"\"\"\n{$textB}\n\"\"\"\n\n"
+                . "Bandingkan Kompetensi Kegiatan MBKM Mahasiswa (Teks A) dengan Capaian Pembelajaran Mata Kuliah (CPMK) (Teks B).\n\n"
+                . "Teks A (Kegiatan MBKM):\n\"\"\"\n{$textA}\n\"\"\"\n\n"
+                . "Teks B (CPMK):\n\"\"\"\n{$textB}\n\"\"\"\n\n"
                 . "Tugasmu:\n"
                 . "1. Analisis kemiripan kompetensi, keterampilan, dan pengetahuan yang didapat dari Teks A dengan tuntutan Teks B.\n"
                 . "2. Berikan skor kecocokan dari 0 sampai 100 (integer).\n"

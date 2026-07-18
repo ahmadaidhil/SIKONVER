@@ -71,7 +71,7 @@
             {{-- Tab 1: Master Data --}}
             <div class="tab-pane fade show active" id="masterdata" role="tabpanel">
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="sk-card-title mb-0">Data Mata Kuliah & CPL</h5>
+                    <h5 class="sk-card-title mb-0">Data Mata Kuliah & CPMK</h5>
                     <button class="btn btn-sk-primary btn-sm" data-bs-toggle="modal" data-bs-target="#addMataKuliahModal">
                         <i class="bi bi-plus-lg me-1"></i> Tambah Data
                     </button>
@@ -152,15 +152,75 @@
 
             {{-- Tab 3: Reports --}}
             <div class="tab-pane fade" id="reports" role="tabpanel">
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                    <h5 class="sk-card-title mb-0">Generate Laporan & SK Konversi</h5>
-                    <button class="btn btn-sk-primary btn-sm">
-                        <i class="bi bi-file-earmark-pdf me-1"></i> Generate SK PDF
+                <div class="d-flex justify-content-between align-items-center mb-4">
+                    <div>
+                        <h5 class="sk-card-title mb-1">Rekapitulasi Data Konversi SKS</h5>
+                        <p class="text-muted small mb-0">Laporan data konversi kegiatan MBKM yang telah disetujui.</p>
+                    </div>
+                    <button class="btn btn-sk-success btn-sm" onclick="alert('Fitur Export PDF dalam pengembangan.')">
+                        <i class="bi bi-file-earmark-pdf me-1"></i> Export Laporan (PDF)
                     </button>
                 </div>
-                <div style="text-align: center; padding: 48px 0; color: var(--sk-text-muted);">
-                    <i class="bi bi-file-earmark-bar-graph" style="font-size: 3rem; opacity: 0.3;"></i>
-                    <p class="mt-2" style="font-size: 0.9rem;">Fitur generate laporan dan SK akan segera tersedia.</p>
+
+                <div class="table-responsive">
+                    <table class="sk-table">
+                        <thead>
+                            <tr>
+                                <th>Mahasiswa</th>
+                                <th>NIM</th>
+                                <th>Program MBKM</th>
+                                <th>Mata Kuliah Konversi</th>
+                                <th>SKS</th>
+                                <th>Tgl. Disetujui</th>
+                                <th>Status SK</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Data Mockup / Statis -->
+                            <tr>
+                                <td><span style="font-weight: 600;">Budi Santoso</span></td>
+                                <td>19020301</td>
+                                <td>Studi Independen - Bangkit</td>
+                                <td>Pengantar Ilmu Komputer (CS101)</td>
+                                <td>3</td>
+                                <td>12 Jul 2026</td>
+                                <td><span class="badge bg-success"><i class="bi bi-check-circle me-1"></i> Terbit</span></td>
+                            </tr>
+                            <tr>
+                                <td><span style="font-weight: 600;">Andi Saputra</span></td>
+                                <td>19020302</td>
+                                <td>Magang Merdeka - Tokopedia</td>
+                                <td>Pemrograman Web Lanjut (IF301)</td>
+                                <td>3</td>
+                                <td>10 Jul 2026</td>
+                                <td><span class="badge bg-warning text-dark"><i class="bi bi-hourglass-split me-1"></i> Proses BAAK</span></td>
+                            </tr>
+                            <tr>
+                                <td><span style="font-weight: 600;">Citra Dewi</span></td>
+                                <td>19020412</td>
+                                <td>Pertukaran Mahasiswa - UGM</td>
+                                <td>Struktur Data (MK205)</td>
+                                <td>4</td>
+                                <td>08 Jul 2026</td>
+                                <td><span class="badge bg-success"><i class="bi bi-check-circle me-1"></i> Terbit</span></td>
+                            </tr>
+                            <tr>
+                                <td><span style="font-weight: 600;">Dina Mariana</span></td>
+                                <td>19020420</td>
+                                <td>Studi Independen - Dicoding</td>
+                                <td>Desain Antarmuka Pengguna (IF302)</td>
+                                <td>3</td>
+                                <td>05 Jul 2026</td>
+                                <td><span class="badge bg-success"><i class="bi bi-check-circle me-1"></i> Terbit</span></td>
+                            </tr>
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                <th colspan="4" class="text-end">Total SKS Dikonversi:</th>
+                                <th colspan="3">13 SKS</th>
+                            </tr>
+                        </tfoot>
+                    </table>
                 </div>
             </div>
         </div>
@@ -198,8 +258,8 @@
                             </div>
                         </div>
                         <div class="mb-3">
-                            <label class="sk-form-label">Deskripsi CPL</label>
-                            <textarea name="deskripsi_cpl" class="form-control sk-form-control" rows="4" placeholder="Tuliskan Capaian Pembelajaran Lulusan..." required></textarea>
+                            <label class="sk-form-label">Deskripsi CPMK</label>
+                            <textarea name="deskripsi_cpmk" class="form-control sk-form-control" rows="4" placeholder="Tuliskan Capaian Pembelajaran Mata Kuliah..." required></textarea>
                         </div>
                         <div class="mb-3">
                             <label class="sk-form-label">Upload RPS (Opsional, PDF, max 5MB)</label>
@@ -251,8 +311,8 @@
                             </div>
                         </div>
                         <div class="mb-3">
-                            <label class="sk-form-label">Deskripsi CPL</label>
-                            <textarea name="deskripsi_cpl" class="form-control sk-form-control" rows="4" required>{{ $mk->deskripsi_cpl }}</textarea>
+                            <label class="sk-form-label">Deskripsi CPMK</label>
+                            <textarea name="deskripsi_cpmk" class="form-control sk-form-control" rows="4" required>{{ $mk->deskripsi_cpmk }}</textarea>
                         </div>
                         <div class="mb-3">
                             <label class="sk-form-label">Upload RPS Baru (Opsional, PDF, max 5MB)</label>

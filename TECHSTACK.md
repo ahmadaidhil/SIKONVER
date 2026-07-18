@@ -1,6 +1,6 @@
 # SIKONVER — Dokumentasi Tech Stack
 
-> **SIKONVER** (Sistem Informasi Konversi SKS) adalah aplikasi web berbasis AI untuk memetakan kesetaraan kompetensi kegiatan MBKM (Merdeka Belajar Kampus Merdeka) terhadap Capaian Pembelajaran Lulusan (CPL) mata kuliah secara otomatis menggunakan teknologi NLP (Natural Language Processing).
+> **SIKONVER** (Sistem Informasi Konversi SKS) adalah aplikasi web berbasis AI untuk memetakan kesetaraan kompetensi kegiatan MBKM (Merdeka Belajar Kampus Merdeka) terhadap Capaian Pembelajaran Mata Kuliah (CPMK) secara otomatis menggunakan teknologi NLP (Natural Language Processing).
 
 ---
 
@@ -117,7 +117,7 @@ erDiagram
         string nama_mk
         integer sks
         string program_studi
-        text deskripsi_cpl "CPL dari RPS"
+        text deskripsi_cpmk "CPMK dari RPS"
     }
 
     kegiatan_mbkm {
@@ -160,10 +160,10 @@ erDiagram
 ```
 Kamu adalah sistem pakar akademik pencocokan kompetensi.
 Bandingkan Kompetensi Kegiatan MBKM Mahasiswa (Teks A)
-dengan Capaian Pembelajaran Lulusan (CPL) Mata Kuliah (Teks B).
+dengan Capaian Pembelajaran Mata Kuliah (CPMK) (Teks B).
 
 Teks A: "{extracted_pdf_text + deskripsi_kegiatan}"
-Teks B: "{deskripsi_cpl}"
+Teks B: "{deskripsi_cpmk}"
 
 → Output: {"score": 0-100, "alasan": "..."}
 ```
@@ -197,7 +197,7 @@ sequenceDiagram
     S->>DB: Simpan kegiatan_mbkm + file
     
     loop Untuk setiap Mata Kuliah
-        S->>AI: Kirim prompt (teks PDF vs CPL)
+        S->>AI: Kirim prompt (teks PDF vs CPMK)
         AI-->>S: {score: 85, alasan: "..."}
     end
     

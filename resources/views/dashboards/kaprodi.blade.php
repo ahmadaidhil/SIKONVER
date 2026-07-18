@@ -158,14 +158,14 @@
                                 <div class="col-6">
                                     <div style="background: var(--sk-bg); border-radius: 10px; padding: 14px;">
                                         <div style="font-size: 0.72rem; font-weight: 600; color: var(--sk-text-muted); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">
-                                            <i class="bi bi-book me-1"></i> CPL Mata Kuliah
+                                            <i class="bi bi-book me-1"></i> CPMK Mata Kuliah
                                         </div>
                                         @if($firstPengajuan)
                                             <div style="font-weight: 600; font-size: 0.85rem; margin-bottom: 6px;">
                                                 {{ $firstPengajuan->mataKuliah->nama_mk }} ({{ $firstPengajuan->mataKuliah->sks }} SKS)
                                             </div>
                                             <p style="font-size: 0.78rem; color: var(--sk-text-muted); margin: 0; line-height: 1.8;">
-                                                {{ Str::limit($firstPengajuan->mataKuliah->deskripsi_cpl, 200) }}
+                                                {{ Str::limit($firstPengajuan->mataKuliah->deskripsi_cpmk, 200) }}
                                             </p>
                                         @else
                                             <p style="font-size: 0.82rem; color: var(--sk-text-muted);">Belum ada mapping mata kuliah.</p>

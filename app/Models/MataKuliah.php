@@ -17,7 +17,7 @@ class MataKuliah extends Model
         'nama_mk',
         'sks',
         'program_studi',
-        'deskripsi_cpl',
+        'deskripsi_cpmk',
         'file_rps',
     ];
 
